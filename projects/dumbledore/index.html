@@ -70,7 +70,7 @@
             <header class="article-header">
                 <h1 class="vt-dumbledore">Dumbledore (OpenClaw)</h1>
                 <p class="article-dek">A personal AI agent that runs the household admin I'd rather not.</p>
-            <p><a href="../../#dumbledore">Try the interactive sample</a></p>
+                <p><a href="../../#dumbledore">Try the interactive sample</a></p>
             </header>
 
             <h2>The itch</h2>
@@ -87,6 +87,11 @@
                 <li><span class="lead-in">Starting too big.</span> The temptation is to spec the whole household operating system on day one. The version that actually works started with a single module (solid foods) and grew from there.</li>
                 <li><span class="lead-in">Underutilising what the agent can do.</span> There's hype in both directions, people either expect magic or assume it can't do much. The reality is in the middle and only becomes visible by shipping a tiny thing, using it for two weeks, then deciding what to add.</li>
             </ol>
+
+            <h2>Where should the alert stop?</h2>
+            <p>In the sample, my meeting runs from 10:15 to 11:45. My partner is busy from 11:00 to 13:00. The only gap we need to cover is 11:00 to 11:45.</p>
+            <p>Now try a 09:30 start. My meeting finishes exactly when the next event starts. The scanner shows no overlap. If one of us is across town, we still have a problem.</p>
+            <p>That’s a useful failure case for a next version. I’d try an optional travel buffer on in-person events, then review the alerts we dismissed. Adding a blanket buffer to every call could make us ignore the warnings that matter.</p>
         </article>
 
         <nav class="project-pager" aria-label="More projects">
