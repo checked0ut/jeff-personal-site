@@ -1,6 +1,6 @@
 /* TEAM */
 Owner: Jeff Wulfsohn
-Role: Product Manager at Sinch and founder of Melbourne Reels
+Role: Product manager and founder of Melbourne Reels
 Location: Melbourne, Australia
 Contact: linkedin.com/in/jeff-wulfsohn
 
