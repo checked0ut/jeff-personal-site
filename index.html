@@ -96,66 +96,64 @@
             <img class="headshot" src="assets/jeff.jpg" width="320" height="320" alt="Jeff Wulfsohn">
         </section>
 
-        <section id="projects" aria-labelledby="featured">
-            <h2 class="section-title" id="featured">Featured project</h2>
-            <div class="feature">
-                <div class="film">
-                    <video width="1280" height="720" preload="none" playsinline controls poster="assets/melbourne-reels/the-dawn-crew.webp" aria-label="The Dawn Crew">
-                        <source src="assets/melbourne-reels/the-dawn-crew.mp4" type="video/mp4">
-                        <track src="assets/melbourne-reels/the-dawn-crew.en.vtt" kind="captions" srclang="en" label="English">
-                        <a href="assets/melbourne-reels/the-dawn-crew.mp4">Watch The Dawn Crew</a>
-                    </video>
-                    <button class="play-film" type="button" hidden aria-label="Play The Dawn Crew, 1:15">
-                        <span class="play-icon" aria-hidden="true"></span>
-                        <span>The Dawn Crew</span>
-                        <span class="runtime">1:15</span>
-                    </button>
-                </div>
-                <div class="feature-info">
-                    <h3><a href="projects/melbourne-reels/">Melbourne Reels</a></h3>
-                    <p>I make animated promos and explainers for local businesses. In under eight weeks, I tested the idea with business owners, set my prices and landed my first paying customer.</p>
-                    <div class="feature-links">
-                        <a class="read" href="projects/melbourne-reels/">Read the case study <span aria-hidden="true">→</span></a>
-                        <a class="visit" href="https://melbournereels.com.au/">Visit site <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <section id="projects" aria-labelledby="project-title">
+            <h2 class="section-title" id="project-title">Selected projects</h2>
+            <ul class="project-stack" id="featured">
+                <li>
+                    <div class="project-sheet feature">
+                        <h3><a href="projects/melbourne-reels/">Melbourne Reels <span aria-hidden="true">→</span></a></h3>
+                        <div class="film">
+                            <video width="1280" height="720" preload="none" playsinline controls poster="assets/melbourne-reels/the-dawn-crew.webp" aria-label="The Dawn Crew">
+                                <source src="assets/melbourne-reels/the-dawn-crew.mp4" type="video/mp4">
+                                <track src="assets/melbourne-reels/the-dawn-crew.en.vtt" kind="captions" srclang="en" label="English">
+                                <a href="assets/melbourne-reels/the-dawn-crew.mp4">Watch The Dawn Crew</a>
+                            </video>
+                            <button class="play-film" type="button" hidden aria-label="Play The Dawn Crew, 1:15">
+                                <span class="play-icon" aria-hidden="true"></span>
+                                <span>The Dawn Crew</span>
+                                <span class="runtime">1:15</span>
+                            </button>
+                        </div>
+                        <p>I make animated promos and explainers for local businesses. In under eight weeks, I tested the idea with business owners, set my prices and landed my first paying customer.</p>
+                        <div class="feature-links">
+                            <a class="read" href="projects/melbourne-reels/">Read the case study <span aria-hidden="true">→</span></a>
+                            <a class="visit" href="https://melbournereels.com.au/">Visit site <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <h2 class="section-title">More projects</h2>
-            <ul class="project-list">
+                </li>
                 <li>
-                    <a href="projects/ai-for-pms/">
-                        <span class="project-name">AI for PMs</span>
-                        <span class="project-summary">How I turned Jira and Slack activity into a weekly brief at Sinch.</span>
-                        <span aria-hidden="true">→</span>
+                    <a class="project-sheet" href="projects/ai-for-pms/">
+                        <h3>AI for PMs <span aria-hidden="true">→</span></h3>
+                        <p>How I turned Jira and Slack activity into a weekly brief at Sinch.</p>
+                        <img src="assets/sketches/ai-for-pms.webp" width="402" height="352" alt="">
                     </a>
                 </li>
                 <li>
-                    <a href="projects/squiz/">
-                        <span class="project-name">Squiz</span>
-                        <span class="project-summary">A swipeable watchlist for 23 Australian streaming services.</span>
-                        <span aria-hidden="true">→</span>
+                    <a class="project-sheet" href="projects/squiz/">
+                        <h3>Squiz <span aria-hidden="true">→</span></h3>
+                        <p>A swipeable watchlist for 23 Australian streaming services.</p>
+                        <img src="assets/sketches/squiz.webp" width="394" height="383" alt="">
                     </a>
                 </li>
                 <li>
-                    <a href="projects/board-of-advisors/">
-                        <span class="project-name">Board of Advisors</span>
-                        <span class="project-summary">Six different takes on a product decision, using Gemini.</span>
-                        <span aria-hidden="true">→</span>
+                    <a class="project-sheet" href="projects/board-of-advisors/">
+                        <h3>Board of Advisors <span aria-hidden="true">→</span></h3>
+                        <p>Six different takes on a product decision, using Gemini.</p>
+                        <img src="assets/sketches/board-of-advisors.webp" width="422" height="394" alt="">
                     </a>
                 </li>
                 <li>
-                    <a href="projects/dumbledore/">
-                        <span class="project-name">Dumbledore</span>
-                        <span class="project-summary">An OpenClaw agent that helps us plan meals and childcare.</span>
-                        <span aria-hidden="true">→</span>
+                    <a class="project-sheet" href="projects/dumbledore/">
+                        <h3>Dumbledore <span aria-hidden="true">→</span></h3>
+                        <p>An OpenClaw agent that helps us plan meals and childcare.</p>
+                        <img src="assets/sketches/dumbledore.webp" width="416" height="347" alt="">
                     </a>
                 </li>
                 <li>
-                    <a href="projects/this-site/">
-                        <span class="project-name">This site</span>
-                        <span class="project-summary">Building a portfolio in the gaps between naps and bedtime.</span>
-                        <span aria-hidden="true">→</span>
+                    <a class="project-sheet" href="projects/this-site/">
+                        <h3>This site <span aria-hidden="true">→</span></h3>
+                        <p>Building a portfolio in the gaps between naps and bedtime.</p>
+                        <img src="assets/sketches/this-site.webp" width="442" height="322" alt="">
                     </a>
                 </li>
             </ul>

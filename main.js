@@ -159,6 +159,92 @@
         });
     }
 
+    // The browser pins each project. Scroll only drives the depth of the sheets.
+    function initProjectStack() {
+        var stack = document.querySelector('.project-stack');
+        if (!stack || !('ResizeObserver' in window) || !CSS.supports('height', '1svh')) return;
+
+        var rows = Array.from(stack.children);
+        var sheets = rows.map(function (row) { return row.firstElementChild; });
+        var header = document.querySelector('.site-header');
+        var film = stack.querySelector('video');
+        var motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+        var tab, heights, active, frame;
+
+        function paint() {
+            frame = null;
+            if (!active) return;
+            var tops = rows.map(function (row) { return row.getBoundingClientRect().top; });
+            var depth = 0;
+            for (var i = rows.length - 2; i >= 0; i--) {
+                var distance = tops[i + 1] - tops[i];
+                var fold = Math.max(0, Math.min(1, (heights[i] - distance) / (heights[i] - tab)));
+                depth += fold;
+                rows[i].style.setProperty('--depth', depth.toFixed(3));
+                rows[i].style.setProperty('--fold', fold.toFixed(3));
+                if (i === 0) {
+                    rows[i].classList.toggle('covered', fold >= .94);
+                    if (fold >= .94 && !film.paused && !document.fullscreenElement) film.pause();
+                }
+            }
+        }
+
+        function onScroll() {
+            if (!frame) frame = requestAnimationFrame(paint);
+        }
+
+        function measure() {
+            var pin = header.offsetHeight + 16;
+            tab = sheets[0].querySelector('h3').offsetHeight;
+            heights = sheets.map(function (sheet) { return sheet.offsetHeight; });
+            var pile = Math.max.apply(null, heights.map(function (height, i) {
+                return height + i * tab;
+            }));
+            active = motion.matches && pin + pile <= window.innerHeight;
+            stack.classList.toggle('stacking', active);
+            if (!active) {
+                window.removeEventListener('scroll', onScroll);
+                return;
+            }
+
+            // Give the rows a common bottom so the finished stack leaves as one.
+            // Offset the empty space on the next row to keep natural card spacing.
+            sheets[0].style.setProperty('--feature-height', heights[0] + 'px');
+            var overlap = 0;
+            rows.forEach(function (row, i) {
+                var slot = pile - i * tab;
+                var title = sheets[i].querySelector('h3');
+                var image = sheets[i].querySelector('img');
+                row.style.setProperty('--pin', (pin + i * tab) + 'px');
+                row.style.setProperty('--slot', slot + 'px');
+                row.style.setProperty('--overlap', overlap + 'px');
+                row.style.setProperty('--lift', -title.offsetTop + 'px');
+                if (image) {
+                    row.style.setProperty('--shift', ((tab - image.offsetHeight) / 2 - image.offsetTop) + 'px');
+                    row.style.setProperty('--shrink', 1 - (tab - 18) / image.offsetHeight);
+                }
+                overlap = heights[i] - slot;
+            });
+            window.addEventListener('scroll', onScroll, { passive: true });
+            paint();
+        }
+
+        // Reveal the player and links if keyboard focus moves behind another card.
+        stack.addEventListener('focusin', function (event) {
+            if (!active || !event.target.matches(':focus-visible') || !event.target.closest('.feature')) return;
+            if (rows[1].getBoundingClientRect().top < sheets[0].getBoundingClientRect().bottom) {
+                stack.scrollIntoView({ block: 'start' });
+            }
+        });
+
+        var observer = new ResizeObserver(measure);
+        sheets.forEach(function (sheet) { observer.observe(sheet); });
+        observer.observe(header);
+        window.addEventListener('resize', measure);
+        motion.addEventListener('change', measure);
+        measure();
+    }
+
     /* ------------------------------------------------------------
        "Right now" freshness stamp (data-updated is injected by the
        deploy workflow from git history; absent in local dev)
@@ -252,6 +338,7 @@
         initHeader();
         initScrollSpy();
         initFilms();
+        initProjectStack();
         initFreshness();
         initReadingTime();
         initProgressBar();
