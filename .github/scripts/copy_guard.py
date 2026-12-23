@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 PAGES = [
     "index.html",
     "404.html",
+    "projects/melbourne-reels/index.html",
     "projects/ai-for-pms/index.html",
     "projects/squiz/index.html",
     "projects/board-of-advisors/index.html",

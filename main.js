@@ -40,17 +40,11 @@
     }
 
     /* ------------------------------------------------------------
-       Sticky header state + mobile navigation
+       Mobile navigation
        ------------------------------------------------------------ */
     function initHeader() {
         var header = document.querySelector('.site-header');
         if (!header) return;
-
-        var setScrolled = function () {
-            header.classList.toggle('scrolled', window.scrollY > 8);
-        };
-        setScrolled();
-        window.addEventListener('scroll', setScrolled, { passive: true });
 
         var toggle = header.querySelector('.nav-toggle');
         var nav = header.querySelector('.site-nav');
@@ -63,9 +57,14 @@
         }
 
         toggle.addEventListener('click', function () {
-            setOpen(!header.classList.contains('nav-open'));
+            var open = !header.classList.contains('nav-open');
+            setOpen(open);
+            if (open) nav.querySelector('a').focus();
         });
 
+        header.addEventListener('focusout', function (event) {
+            if (!header.contains(event.relatedTarget)) setOpen(false);
+        });
         // Close on link tap, Escape, or clicking outside the header
         nav.addEventListener('click', function (e) {
             if (e.target.closest('a')) setOpen(false);
@@ -117,154 +116,47 @@
                     link.removeAttribute('aria-current');
                 }
             });
-        }, { rootMargin: '-35% 0px -55% 0px' });
+        }, { rootMargin: '-10% 0px -20% 0px' });
 
         sections.forEach(function (s) { observer.observe(s); });
     }
 
-    /* ------------------------------------------------------------
-       Scroll-reveal animations
-       ------------------------------------------------------------ */
-    function initReveal() {
-        var items = document.querySelectorAll('.reveal');
-        if (!items.length) return;
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            items.forEach(function (el) { el.classList.add('visible'); });
-            return;
-        }
+    // Keep native controls without JavaScript, and after the first play.
+    function initFilms() {
+        var videos = document.querySelectorAll('.film video');
+        videos.forEach(function (video) {
+            var button = video.parentElement.querySelector('.play-film');
+            if (!button || !video.canPlayType('video/mp4')) return;
+            video.controls = false;
+            button.hidden = false;
 
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-        // Stagger siblings that share a parent (cards in a grid)
-        var groups = new Map();
-        items.forEach(function (el) {
-            var parent = el.parentElement;
-            var index = groups.get(parent) || 0;
-            el.style.transitionDelay = (index * 0.07) + 's';
-            groups.set(parent, index + 1);
-            observer.observe(el);
-        });
-    }
-
-    /* ------------------------------------------------------------
-       Cursor spotlight on project cards
-       ------------------------------------------------------------ */
-    function initSpotlight() {
-        if (prefersReducedMotion) return;
-        var cards = document.querySelectorAll('.project-card');
-        cards.forEach(function (card) {
-            card.addEventListener('pointermove', function (e) {
-                var rect = card.getBoundingClientRect();
-                card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-                card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-            });
-        });
-    }
-
-    /* ------------------------------------------------------------
-       Subtle parallax on the hero avatar (homepage only)
-       ------------------------------------------------------------ */
-    function initParallax() {
-        var avatar = document.querySelector('.avatar');
-        if (!avatar || prefersReducedMotion) return;
-        var ticking = false;
-        window.addEventListener('scroll', function () {
-            if (!ticking) {
-                requestAnimationFrame(function () {
-                    var scrolled = window.pageYOffset;
-                    avatar.style.transform = scrolled < 160
-                        ? 'translateY(' + (scrolled * 0.12) + 'px)'
-                        : '';
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }, { passive: true });
-    }
-
-    /* ------------------------------------------------------------
-       Accessible tabs for "Content I'm consuming"
-       (progressive enhancement: without JS all groups stay visible)
-       ------------------------------------------------------------ */
-    function initContentTabs() {
-        var container = document.querySelector('[data-tabs]');
-        if (!container) return;
-        var panels = Array.prototype.slice.call(
-            container.querySelectorAll('.content-section')
-        );
-        if (panels.length < 2) return;
-
-        var tabList = document.createElement('div');
-        tabList.className = 'tab-list';
-        tabList.setAttribute('role', 'tablist');
-        tabList.setAttribute('aria-label', 'Content sources');
-
-        var tabs = panels.map(function (panel, i) {
-            var heading = panel.querySelector('h4');
-            var tab = document.createElement('button');
-            tab.type = 'button';
-            tab.className = 'tab';
-            tab.id = 'content-tab-' + i;
-            tab.setAttribute('role', 'tab');
-
-            // Reuse the heading's icon + label inside the tab button,
-            // keep the heading itself for screen readers.
-            if (heading) {
-                Array.prototype.slice.call(heading.childNodes).forEach(function (node) {
-                    tab.appendChild(node.cloneNode(true));
-                });
-                heading.classList.add('visually-hidden');
-            } else {
-                tab.textContent = 'Group ' + (i + 1);
+            function showControls() {
+                button.hidden = true;
+                video.controls = true;
             }
 
-            panel.id = panel.id || 'content-panel-' + i;
-            panel.setAttribute('role', 'tabpanel');
-            panel.setAttribute('aria-labelledby', tab.id);
-            tab.setAttribute('aria-controls', panel.id);
-            tabList.appendChild(tab);
-            return tab;
-        });
-
-        function select(index, focus) {
-            tabs.forEach(function (tab, i) {
-                var active = i === index;
-                tab.setAttribute('aria-selected', active ? 'true' : 'false');
-                tab.tabIndex = active ? 0 : -1;
-                if (active) {
-                    panels[i].removeAttribute('hidden');
-                    if (focus) tab.focus();
-                } else {
-                    panels[i].setAttribute('hidden', '');
-                }
+            button.addEventListener('click', function () {
+                showControls();
+                video.focus({ preventScroll: true });
+                video.play().catch(function () {
+                    // The native player still offers retry when playback is blocked.
+                    video.controls = true;
+                });
             });
-        }
-
-        tabs.forEach(function (tab, i) {
-            tab.addEventListener('click', function () { select(i, false); });
-            tab.addEventListener('keydown', function (e) {
-                var next = null;
-                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
-                if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
-                if (e.key === 'Home') next = 0;
-                if (e.key === 'End') next = tabs.length - 1;
-                if (next !== null) {
-                    e.preventDefault();
-                    select(next, true);
-                }
+            video.addEventListener('play', function () {
+                showControls();
+                videos.forEach(function (other) {
+                    if (video !== other) other.pause();
+                });
+            });
+            video.addEventListener('ended', function () {
+                var focused = document.activeElement === video;
+                video.load();
+                video.controls = false;
+                button.hidden = false;
+                if (focused) button.focus({ preventScroll: true });
             });
         });
-
-        container.insertBefore(tabList, panels[0]);
-        container.classList.add('tabs-ready');
-        select(0, false);
     }
 
     /* ------------------------------------------------------------
@@ -281,10 +173,7 @@
             'July', 'August', 'September', 'October', 'November', 'December'];
         var month = months[parseInt(parts[1], 10) - 1];
         if (!month) return;
-        var span = document.createElement('span');
-        span.className = 'updated-stamp';
-        span.textContent = 'Last updated ' + month + ' ' + parts[0];
-        note.insertAdjacentElement('beforebegin', span);
+        note.textContent = 'Updated ' + month + ' ' + parts[0];
     }
 
     /* ------------------------------------------------------------
@@ -294,7 +183,9 @@
         var article = document.querySelector('article.prose');
         var dek = document.querySelector('.article-dek');
         if (!article || !dek) return;
-        var words = article.textContent.trim().split(/\s+/).length;
+        var text = Array.from(article.querySelectorAll('p, li, figcaption'))
+            .map(function (el) { return el.textContent; }).join(' ');
+        var words = text.trim().split(/\s+/).length;
         var minutes = Math.max(1, Math.round(words / 200));
         var el = document.createElement('p');
         el.className = 'reading-time';
@@ -360,10 +251,7 @@
         initTheme();
         initHeader();
         initScrollSpy();
-        initReveal();
-        initSpotlight();
-        initParallax();
-        initContentTabs();
+        initFilms();
         initFreshness();
         initReadingTime();
         initProgressBar();
