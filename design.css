@@ -1,0 +1,209 @@
+.home {
+  --ink: #22211d;
+  --paper: #faf8f1;
+  --line: #cdc9bb;
+  --accent: #bb3b1c;
+  --second: #236b76;
+  --muted: #605e55;
+  --radius: 28px;
+  --solid: #23241f;
+  --reverse: #fffef7;
+  width: min(87%, 1230px);
+  margin: auto;
+}
+.mast,
+.identity,
+.mast nav,
+.title {
+  display: flex;
+  align-items: center;
+}
+.mast,
+.title {
+  justify-content: space-between;
+}
+.mast {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.identity {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  gap: 12px;
+}
+.identity svg {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+}
+.mast nav {
+  gap: 34px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.home h1,
+.home h2 {
+  font-family: var(--serif);
+  font-weight: 480;
+}
+.title {
+  gap: 30px;
+  margin: 54px 0 40px;
+}
+.title h1 {
+  font-size: clamp(54px, 6.6vw, 96px);
+}
+.title em {
+  font-weight: 450;
+  color: var(--accent);
+}
+.title p {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 330px;
+}
+[data-demo] {
+  display: grid;
+  grid-template-columns: 40% 54%;
+  gap: 6%;
+  align-items: center;
+  border-block: 1px solid var(--line);
+  padding-block: 24px;
+}
+.intro {
+  padding: 24px 0;
+}
+.intro p:not(.rule) {
+  font-size: clamp(17px, 1.45vw, 21px);
+  letter-spacing: -0.02em;
+}
+.intro .rule {
+  font-size: 15px;
+}
+.links a:not(.live) {
+  border-bottom: 1px solid;
+}
+.sample {
+  background: #ede8dd;
+  border-radius: 14px;
+}
+.movies {
+  --height: clamp(240px, 22vw, 306px);
+  padding: 32px 0 18px;
+}
+.controls button:not(#watched) {
+  background: var(--paper);
+}
+.board,
+.scanner {
+  padding: clamp(18px, 3vw, 42px);
+}
+.board {
+  max-width: none;
+}
+.index {
+  margin: 36px 0 16px;
+  font-size: 32px;
+}
+#projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  padding-bottom: 60px;
+}
+#projects a {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 620;
+}
+#projects a[aria-current],
+#projects a:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+#projects a > svg:first-child {
+  width: 29px;
+  height: 29px;
+}
+#projects a[aria-current] svg:last-child {
+  display: none;
+}
+@media (max-width: 900px) {
+  .home {
+    width: 91%;
+  }
+  .title p {
+    max-width: 270px;
+    font-size: 14px;
+  }
+  #projects small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .mast {
+    padding: 18px 0;
+  }
+  .mast nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .identity {
+    gap: 6px;
+    font-size: 16px;
+  }
+  .identity svg {
+    width: 26px;
+  }
+  .mast nav a:first-child {
+    display: none;
+  }
+  .title {
+    display: block;
+    margin: 30px 0 22px;
+  }
+  .title h1 {
+    font-size: clamp(36px, 10.4vw, 64px);
+  }
+  .title p {
+    margin-top: 14px;
+    max-width: 36ch;
+  }
+  [data-demo] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+  .intro {
+    display: contents;
+  }
+  .intro h2 {
+    font-size: 36px;
+  }
+  .intro p,
+  .links {
+    margin-top: 0;
+  }
+  .intro p:not(.rule) {
+    margin-top: -10px;
+    font-size: 16px;
+  }
+  .intro .rule {
+    order: 2;
+  }
+  .links {
+    order: 3;
+  }
+  .sample {
+    order: 1;
+  }
+  #projects {
+    display: block;
+  }
+}
+:root:not([data-theme="dark"]) {
+  --bg: #faf8f1;
+  --accent: #bb3b1c;
+}
