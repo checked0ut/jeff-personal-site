@@ -107,7 +107,33 @@ deck.onpointerup = (e) => {
 };
 deal();
 
-// Minutes from 8 am. A meeting ending at the other start is safe.
+// Draw a ribbon within each event. Its endpoints mark the start and end.
+for (const svg of all(".event svg")) {
+  for (let n = 0; n < 32; n++) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const y = 2 + n * 3;
+    path.setAttribute(
+      "d",
+      "M0 50 C35 " +
+        y +
+        " 38 " +
+        (100 - y) +
+        " 60 50 S102 " +
+        (y - 45) +
+        " 120 50 S160 " +
+        (145 - y) +
+        " 180 50 S210 " +
+        y +
+        " 240 50",
+    );
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("opacity", ".74");
+    svg.append(path);
+  }
+}
+// Minutes from 8 am. The chart displays the six hours from 9 to 3.
+// A meeting ending at the other start is safe.
 const time = (m) => String(8 + Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 const slider = select("#meeting");
 function scan() {
@@ -116,9 +142,9 @@ function scan() {
     to = Math.min(t + 90, 300);
   const clash = to > from;
   const chart = select(".chart");
-  chart.style.setProperty("--start", t / 6 + "%");
-  chart.style.setProperty("--from", from / 6 + "%");
-  chart.style.setProperty("--length", Math.max(0, to - from) / 6 + "%");
+  chart.style.setProperty("--start", (t - 60) / 3.6 + "%");
+  chart.style.setProperty("--from", (from - 60) / 3.6 + "%");
+  chart.style.setProperty("--length", Math.max(0, to - from) / 3.6 + "%");
   chart.classList.toggle("clear", !clash);
   select("#interval").textContent = time(t) + " – " + time(t + 90);
   slider.setAttribute("aria-valuetext", time(t));
