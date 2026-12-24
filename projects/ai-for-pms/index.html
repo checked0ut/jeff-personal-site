@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI for PMs, in practice | Jeff Wulfsohn</title>
-    <meta name="description" content="Four examples from my work at Sinch, including a live demo for product managers, an automated billing brief and a prompt that challenged my assumptions.">
+    <meta name="description" content="How I used Claude Code at Sinch to test product ideas, prepare billing briefs and hand work over to another PM, then shared the tools with colleagues.">
     <link rel="canonical" href="https://checked0ut.github.io/jeff-personal-site/projects/ai-for-pms/">
     <meta property="og:title" content="AI for PMs, in practice | Jeff Wulfsohn">
-    <meta property="og:description" content="How I used Claude Code for discovery, billing handovers and meeting prep, and shared what worked with other product managers at Sinch.">
+    <meta property="og:description" content="How I used Claude Code at Sinch to test product ideas, prepare billing briefs and hand work over to another PM, then shared the tools with colleagues.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://checked0ut.github.io/jeff-personal-site/projects/ai-for-pms/">
     <meta property="og:image" content="https://checked0ut.github.io/jeff-personal-site/assets/og-image.png">
@@ -70,7 +70,7 @@
                 <h1>AI for PMs, in practice</h1>
                 <div class="article-intro">
                     <div>
-                        <p class="article-dek">At Sinch, I used Claude to turn 20 minutes of meeting prep into a two-minute draft. My favourite use was getting it to ask me hard questions before I wrote a product brief.</p>
+                        <p class="article-dek">I kept rewriting AI-generated one-pagers because I was still figuring out the problem. At Sinch, I saved a prompt called “grill me”. Claude asked me four to six questions before drafting anything. Tackling those questions helped me spot gaps in my thinking.</p>
                     </div>
                     <img src="../../assets/sketches/ai-for-pms.webp" width="480" height="450" alt="">
                 </div>
@@ -78,41 +78,37 @@
 
             <section>
                 <time datetime="2026-05">May 2026</time>
-                <h2>A live demo for other PMs</h2>
-                <p>I shared my experiments with PMs across Sinch online. At our Melbourne product offsite, an engineer and I spent an hour walking through four tasks from my work on billing and subscriptions.</p>
-
-                <p><strong>Preparing for a meeting.</strong> We generated the billing team’s weekly brief live. Claude pulled together a week’s worth of Jira changes, new bugs and Confluence updates. It also looked back a fortnight for blockers raised in stand-ups. We could see what was new, what had moved forward, what was finished and what was at risk.</p>
-
-                <p><strong>Reviewing discovery tickets.</strong> We showed how Claude checked each idea in Jira Product Discovery against our team’s checklist. It flagged gaps, listed what a PM still needed to check by hand and suggested a next step for each ticket. Then it asked which gap to tackle first.</p>
-
-                <p><strong>Making sense of a spreadsheet.</strong> We started with a CSV of messaging limits. Before Claude created the Excel workbook, it showed us the conclusions it planned to include. That gave us a chance to question its interpretation while we still had the raw data in front of us.</p>
-
-                <p><strong>Understanding the codebase.</strong> We shared the plain-English guides I’d made by asking Claude to read the code behind our billing services. Each guide explained what one service did and where it handed work over to the next.</p>
-
-                <p>We gave the PMs a copy of the ticket checker to take away. They could load it into Claude and try it on their own backlog.</p>
+                <h2>A live demo PMs could take home</h2>
+                <p>Sinch was rolling out Claude licences across the product group. I shared my experiments with our global product team online. At our Melbourne product offsite, a colleague and I wanted to give people something they could try on their own backlog as soon as they got access.</p>
+                <p>We started by generating my billing team’s meeting brief live. Then we showed how to check ideas in Jira Product Discovery against our team’s checklist. For each ticket, Claude flagged missing information, suggested a next step and listed anything a PM still needed to check by hand.</p>
+                <p>We also showed how we used Claude to explain the code behind our billing services and analyse a spreadsheet of messaging limits. For the spreadsheet, we built in a pause. Claude put its conclusions in the chat so we could question them before it wrote them into the Excel workbook.</p>
+                <p>We made the <strong>ticket checker</strong> available to download with the session notes. PMs could drop it into Claude, run it on their own tickets and choose which gap to tackle first.</p>
             </section>
 
             <section>
                 <time datetime="2026-05">May 2026</time>
-                <h2>Automating the billing team’s brief</h2>
-                <p>I used to spend about 20 minutes a week clicking through Jira filters, reading Confluence updates and copying the important bits into a meeting brief.</p>
-                <p>I walked Claude through one brief, explaining who would read it, which decisions mattered and what to leave out. Once I was happy with the result, I saved the steps as a single command, <strong>/billing-sync</strong>.</p>
-                <p>The agent pulled updates from Jira, Jira Product Discovery, Confluence and selected Slack channels. It flagged risks and open questions alongside the decisions we’d made. After about half an hour of setup, <strong>a draft took a minute or two</strong>. I still read it for context the agent had missed before sharing it in Confluence.</p>
+                <h2>Preparing the billing team’s weekly brief</h2>
+                <p>Every week I spent about 20 minutes working through Jira filters and Confluence pages, copying updates into a document. The team needed to know which decisions we’d made, what was at risk and which questions were still open before we met.</p>
+                <p>I walked Claude through one brief, explaining who would read it and what I’d leave out. We revised the format until it was close to what I’d write myself. Then I saved the steps as <strong>/billing-sync</strong>.</p>
+                <p>The agent pulled together updates from Jira, Jira Product Discovery, Confluence and selected Slack channels. It checked a week of changes and looked back two weeks for blockers raised in stand-ups.</p>
+                <p>Setup took about 20 to 30 minutes. After that, <strong>each draft took a minute or two</strong>. I still reviewed it for context Claude had missed before sharing the brief in Confluence.</p>
             </section>
 
             <section>
                 <time datetime="2026-04">April 2026</time>
-                <h2>A month with Claude Code</h2>
-                <p>At the end of 2025, I’d set myself a goal of learning to navigate our codebase as a PM. I couldn’t read the code myself, so I asked Claude to explain what each billing service did, where its job ended and what happened next.</p>
-                <p>I reviewed the explanations and published them in Confluence. Then I asked Claude to make a diagram in Miro showing how a message ended up on a customer’s invoice. I could follow a message through the systems that counted usage, calculated charges and produced the invoice.</p>
-                <p>When I handed over part of the billing interface to another PM, I sent him the relevant explainer. It was the quickest handover I’d ever done.</p>
-                <p>For discovery, my favourite prompt was <strong>“grill me”</strong>. I’d been spending too long rewriting generic one-pagers. So I set up Claude to ask me four to six questions before it wrote a word. I could pull in a spreadsheet or a Confluence page to back up an answer. The questions I couldn’t answer showed me where I had more thinking to do.</p>
+                <h2>Handing over part of billing to another PM</h2>
+                <p>As the PM for billing and subscriptions at Sinch, I wanted to understand how our services fitted together. I couldn’t read the code myself. When we handed over part of the billing interface, I needed a way to explain it to the next PM without relying on memory.</p>
+                <p>I adapted a Claude Code tool to read each service’s code and write a guide in plain English. I asked it to explain what the service did, where its responsibilities ended and how a request passed through it. I reviewed the guides and published them in Confluence.</p>
+                <p>I sent the new PM the guide for the part he was taking over. <strong>He got up to speed faster than in any handover I’d done before.</strong></p>
+                <p>That gave me a way to answer a bigger question. How does a message become a charge on an invoice? I asked Claude to connect the services in a Miro diagram. The only changes I made were to enlarge a few boxes and make them bolder for emphasis.</p>
             </section>
 
             <section>
                 <time datetime="2025-04">April 2025</time>
-                <h2>Comparing notes with other PMs</h2>
-                <p>When Sinch introduced Google Agentspace, now called Gemini Enterprise, I figured a lot of us would spend time trying the same things. I started a Slack group for product managers, posted the prompts I was trying and asked others to share what worked for them.</p>
+                <h2>Sharing experiments across the product team</h2>
+                <p>When Sinch introduced Google Agentspace, I figured a lot of PMs would end up trying the same prompts independently. I wanted us to be able to pick up where a colleague had left off.</p>
+                <p>I started a Slack group for PMs, posted prompts and practical tips from my experiments, and invited others to share their own examples.</p>
+                <p>The group grew slowly. It gave us a shared place to see how other PMs were using Agentspace and learn from what they’d already tried.</p>
             </section>
         </article>
 
