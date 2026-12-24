@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI for PMs, in practice — Jeff Wulfsohn</title>
-    <meta name="description" content="How I built a weekly team brief from Jira and Slack, used Claude Code for discovery and shared those workflows with other product managers at Sinch.">
+    <meta name="description" content="How I used Claude Code at Sinch to question product ideas, trace a message through to an invoice and prepare the billing team’s meeting brief.">
     <link rel="canonical" href="https://checked0ut.github.io/jeff-personal-site/projects/ai-for-pms/">
     <meta property="og:title" content="AI for PMs, in practice — Jeff Wulfsohn">
-    <meta property="og:description" content="How I automated a weekly team brief and taught other product managers at Sinch to use AI in their work.">
+    <meta property="og:description" content="How I used Claude Code for discovery, billing handovers and meeting prep, and shared what worked with other product managers at Sinch.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://checked0ut.github.io/jeff-personal-site/projects/ai-for-pms/">
     <meta property="og:image" content="https://checked0ut.github.io/jeff-personal-site/assets/og-image.png">
@@ -69,18 +69,38 @@
         <article class="prose">
             <header class="article-header">
                 <h1>AI for PMs, in practice</h1>
-                <p class="article-dek">At Sinch, I used AI to pull together weekly updates, prepare for meetings and work through product decisions. Here’s what I shared with other PMs.</p>
+                <p class="article-dek">When a customer hits send, how does that message end up on their invoice? I looked after billing and subscriptions at Sinch, and I wanted to be able to trace the whole journey myself.</p>
             </header>
 
-            <h2>What changed this week?</h2>
-            <p>I built an agent that pulled updates from Jira, Jira Product Discovery and selected Slack channels into a weekly brief for the team.</p>
-            <p>The brief covered the decisions we’d made, the risks we needed to watch and the questions still open. It saved hours of manual work.</p>
+            <section>
+                <time datetime="2025-04">April 2025</time>
+                <h2>Comparing notes with other PMs</h2>
+                <p>When Sinch introduced Google Agentspace, now called Gemini Enterprise, I figured a lot of us would spend time trying the same things. I started a Slack group for product managers, posted the prompts I was trying and asked others to share what worked for them.</p>
+            </section>
 
-            <h2>A month with Claude Code</h2>
-            <p>I spent a month using Claude Code to help write one-pagers, discovery notes and epics. The most useful part was having it ask me questions before I started writing. Answering them made me think through gaps in my reasoning while the idea was still taking shape.</p>
+            <section>
+                <time datetime="2026-04">April 2026</time>
+                <h2>A month with Claude Code</h2>
+                <p>At the end of 2025, I’d set myself a goal of learning to navigate our codebase as a PM. I couldn’t read the code myself, so I asked Claude to explain what each billing service did, where its job ended and what happened next.</p>
+                <p>I reviewed the explanations and published them in Confluence. Then I had Claude draw the journey in Miro. I could follow a message through the systems that counted usage, calculated charges and produced the invoice.</p>
+                <p>When I handed over part of the billing interface to another PM, I sent him the relevant explainer. It was the quickest handover I’d ever done.</p>
+                <p>For discovery, my favourite prompt was <strong>“grill me”</strong>. I’d been spending too long rewriting generic one-pagers. So I set up Claude to ask me four to six questions before it wrote a word. I could pull in a spreadsheet or a Confluence page to back up an answer. The questions I couldn’t answer showed me where I had more thinking to do.</p>
+            </section>
 
-            <h2>Sharing it with the team</h2>
-            <p>I presented to product managers across Sinch, online and at our product offsite. In one session, an engineer and I spent an hour showing product and engineering colleagues how to use MCP to connect to Jira and Confluence, review their own tickets and automate a weekly update. We also covered meeting prep and data analysis.</p>
+            <section>
+                <time datetime="2026-05">May 2026</time>
+                <h2>Automating the billing team’s brief</h2>
+                <p>I used to spend about 20 minutes a week clicking through Jira filters, reading Confluence updates and copying the important bits into a meeting brief.</p>
+                <p>I walked Claude through one brief, explaining who would read it, which decisions mattered and what to leave out. Once I was happy with the result, I saved the steps as a single command, <strong>/billing-sync</strong>.</p>
+                <p>The agent pulled updates from Jira, Jira Product Discovery, Confluence and selected Slack channels. It flagged risks and open questions alongside the decisions we’d made. After about half an hour of setup, <strong>a draft took a minute or two</strong>. I still read it for context the agent had missed before sharing it in Confluence.</p>
+            </section>
+
+            <section>
+                <time datetime="2026-05">May 2026</time>
+                <h2>A live demo for other PMs</h2>
+                <p>I shared these experiments online with PMs across Sinch. At our Melbourne product offsite, an engineer and I ran an hour-long session and generated the billing brief live.</p>
+                <p>We also showed how to turn a CSV of messaging limits into an Excel workbook, with a chance to challenge the conclusions before Claude wrote them up. We gave everyone a tool they could run on their own Jira Product Discovery tickets. It flagged missing information, identified what needed a manual check and suggested a next step for each ticket.</p>
+            </section>
         </article>
 
         <nav class="project-pager" aria-label="More projects">
