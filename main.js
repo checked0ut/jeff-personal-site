@@ -182,8 +182,8 @@
                 depth += fold;
                 rows[i].style.setProperty('--depth', depth.toFixed(3));
                 rows[i].style.setProperty('--fold', fold.toFixed(3));
+                rows[i].classList.toggle('covered', fold >= .94);
                 if (i === 0) {
-                    rows[i].classList.toggle('covered', fold >= .94);
                     if (fold >= .94 && !film.paused && !document.fullscreenElement) film.pause();
                 }
             }
@@ -209,9 +209,9 @@
 
             // Give the rows a common bottom so the finished stack leaves as one.
             // Offset the empty space on the next row to keep natural card spacing.
-            sheets[0].style.setProperty('--feature-height', heights[0] + 'px');
             var overlap = 0;
             rows.forEach(function (row, i) {
+                row.style.setProperty('--feature-height', heights[i] + 'px');
                 var slot = pile - i * tab;
                 var title = sheets[i].querySelector('h3');
                 var image = sheets[i].querySelector('img');
@@ -231,9 +231,15 @@
 
         // Reveal the player and links if keyboard focus moves behind another card.
         stack.addEventListener('focusin', function (event) {
-            if (!active || !event.target.matches(':focus-visible') || !event.target.closest('.feature')) return;
-            if (rows[1].getBoundingClientRect().top < sheets[0].getBoundingClientRect().bottom) {
-                stack.scrollIntoView({ block: 'start' });
+            if (!active || !event.target.matches(':focus-visible')) return;
+            var sheet = event.target.closest('.feature, .with-links');
+            if (!sheet) return;
+            var i = sheets.indexOf(sheet);
+            if (rows[i + 1].getBoundingClientRect().top < sheet.getBoundingClientRect().bottom) {
+                var gap = parseFloat(getComputedStyle(stack).rowGap);
+                var offset = stack.getBoundingClientRect().top - header.offsetHeight - 16;
+                for (var j = 0; j < i; j++) offset += heights[j] + gap - tab;
+                window.scrollBy(0, offset);
             }
         });
 
