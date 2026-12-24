@@ -70,7 +70,7 @@
                 <h1>AI for PMs, in practice</h1>
                 <div class="article-intro">
                     <div>
-                        <p class="article-dek">I kept rewriting AI-generated one-pagers because I was still figuring out the problem. At Sinch, I saved a skill called <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md" target="_blank" rel="noopener">Grill Me</a> by Matt Pocock. Claude asked me four to six questions before drafting anything. Tackling those questions helped me spot gaps in my thinking.</p>
+                        <p class="article-dek">I kept rewriting AI-generated one-pagers because I was still figuring out the problem. At Sinch, I saved a skill called <a href="https://www.aihero.dev/skills-grill-me" target="_blank" rel="noopener">Grill Me</a> by Matt Pocock. Claude asked me four to six questions before drafting anything. Tackling those questions helped me spot gaps in my thinking.</p>
                     </div>
                     <img src="../../assets/sketches/ai-for-pms.webp" width="480" height="450" alt="">
                 </div>
@@ -80,18 +80,18 @@
                 <time datetime="2026-05">May 2026</time>
                 <h2>A live demo PMs could take home</h2>
                 <p>As Sinch rolled out Claude licences, I shared my experiments with our global product team online. When I co-presented at our Melbourne product offsite, I wanted to give other PMs something they could try on their own backlog.</p>
-                <p>I generated my billing team’s meeting brief live, then demonstrated a <strong>skill I’d built to review Jira Product Discovery tickets</strong>. I used our team’s checklist to teach Claude what to look for. For each ticket, it flagged missing information, suggested a next step and listed what a PM still needed to check by hand.</p>
-                <p>I also showed how I used Claude to explain the code behind our billing services and analyse a spreadsheet of messaging limits. For the spreadsheet, I built in a pause so I could challenge Claude’s conclusions before it wrote them into the Excel workbook.</p>
+                <p>I showed how I used Claude to explain the code behind our billing services in plain English. I also demonstrated how I took raw data on messaging limits from a CSV file, analysed it with Claude and turned it into a polished Excel workbook with three sheets. I built in a pause so I could challenge Claude’s conclusions before it wrote them into the workbook.</p>
+                <p>I generated the billing team’s weekly brief live, then demonstrated a skill I’d built to review Jira Product Discovery tickets. I used our team’s checklist to teach Claude what to look for. For each ticket, it flagged missing information, suggested a next step and listed what a PM still needed to check by hand.</p>
                 <p>I included the ticket checker as a download in the session notes. PMs could load it into Claude, run it on their own tickets and choose which gap to tackle first.</p>
             </section>
 
             <section>
                 <time datetime="2026-05">May 2026</time>
                 <h2>Preparing the billing team’s weekly brief</h2>
-                <p>Every week I spent 20 to 30 minutes working through Jira filters and Confluence pages, copying updates into a document. The team needed to know which decisions we’d made, what was at risk and which questions were still open before we met.</p>
-                <p>I walked Claude through one brief, explaining who would read it and what I’d leave out. I refined the format until it was close to what I’d write myself. Then I saved the steps as <strong>/billing-sync</strong>.</p>
+                <p>I spent 20 to 30 minutes each week pulling updates from Jira and Confluence for the billing team’s meeting. The brief covered decisions we’d made, risks to the work and questions we still needed to answer.</p>
+                <p>I walked Claude through one brief, explaining who would read it and what I’d leave out. I refined the format until it was close to what I’d write myself. Then I saved the steps as a skill.</p>
                 <p>The agent checked a week’s worth of ticket changes, new bugs and updated pages across Jira, Jira Product Discovery and Confluence. It also reviewed selected Slack channels and looked back two weeks for blockers raised in stand-ups.</p>
-                <p>After the initial setup, <strong>each draft took a minute or two</strong>. The bigger gain was a more complete brief. The agent could check far more material than I could reasonably read before each meeting. I still reviewed the draft for context it had missed before sharing it in Confluence.</p>
+                <p>After the initial setup, each draft took a minute or two. The bigger gain was a more complete brief. The agent could check far more material than I could reasonably read before each meeting. I still reviewed the draft for context it had missed before sharing it in Confluence.</p>
             </section>
 
             <section>
