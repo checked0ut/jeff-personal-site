@@ -113,7 +113,7 @@ img, video { display: block; max-width: 100%; height: auto; }
     color: var(--body);
     text-wrap: pretty;
 }
-.intro p a, .prose p a { color: var(--accent); }
+.prose p a { color: var(--accent); }
 .headshot {
     width: clamp(10rem, 18vw, 13.5rem);
     flex: none;
@@ -298,7 +298,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 .play-film:hover .play-icon { background: #bef1ce; }
 
-/* About and reading list */
+/* Reading list */
 .split {
     display: grid;
     grid-template-columns: 30% 1fr;
@@ -308,16 +308,6 @@ img, video { display: block; max-width: 100%; height: auto; }
     border-top: 1px solid var(--line);
 }
 .split .section-title { padding: .28rem 0 0; border: 0; }
-.right-now { max-width: 39rem; }
-.right-now p {
-    color: var(--body);
-    line-height: 1.6;
-    font-size: 1.09rem;
-    margin: 1.05rem 0;
-    text-wrap: pretty;
-}
-.right-now p:first-child { margin-top: 0; }
-.update-note:not(:empty) { display: block; margin-top: 1rem; font-size: .8rem; color: var(--subtle); }
 .library { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1rem; }
 .shelf h3 { font-size: 1rem; letter-spacing: -.025em; margin: .37rem 0 1rem; }
 .shelf a { display: table; margin-top: .55rem; font-size: .92rem; color: var(--body); text-decoration: none; }
@@ -476,7 +466,6 @@ img, video { display: block; max-width: 100%; height: auto; }
     .vertical-example { display: block; }
     .vertical-example figcaption { margin-top: .85rem; }
     .vertical-example .film { width: min(100%, 18rem); margin: auto; }
-    .right-now p { font-size: 1.04rem; }
     .pager-label { font-size: .76rem; }
     .pager-title { font-size: .93rem; }
 }

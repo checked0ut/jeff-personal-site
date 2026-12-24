@@ -246,23 +246,6 @@
     }
 
     /* ------------------------------------------------------------
-       "Right now" freshness stamp (data-updated is injected by the
-       deploy workflow from git history; absent in local dev)
-       ------------------------------------------------------------ */
-    function initFreshness() {
-        var el = document.querySelector('.right-now[data-updated]');
-        if (!el) return;
-        var note = el.querySelector('.update-note');
-        var parts = (el.getAttribute('data-updated') || '').split('-');
-        if (!note || parts.length !== 3) return;
-        var months = ['January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December'];
-        var month = months[parseInt(parts[1], 10) - 1];
-        if (!month) return;
-        note.textContent = 'Updated ' + month + ' ' + parts[0];
-    }
-
-    /* ------------------------------------------------------------
        Reading time on article pages
        ------------------------------------------------------------ */
     function initReadingTime() {
@@ -339,7 +322,6 @@
         initScrollSpy();
         initFilms();
         initProjectStack();
-        initFreshness();
         initReadingTime();
         initProgressBar();
         initBackToTop();
